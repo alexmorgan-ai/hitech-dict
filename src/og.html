@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Inter:wght@500;700&family=JetBrains+Mono:wght@500;600&display=block">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden}
+body{width:1200px;height:630px;background:#f7f5f0;color:#16171a;font-family:"Inter","Heebo",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.c{position:relative;overflow:hidden;width:1200px;height:630px;padding:56px 72px 0;display:flex;flex-direction:column}
+.c::after{content:"";position:absolute;left:-160px;bottom:-220px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(35,87,255,.20),transparent 66%)}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px;font:800 30px/1 Heebo}
+.mark{width:46px;height:46px;border-radius:13px;background:#16171a;color:#f7f5f0;display:grid;place-items:center;font:900 27px/1 Heebo}
+.tag{display:inline-flex;align-items:center;gap:10px;font:700 24px/1 Heebo;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);padding:12px 20px;border-radius:999px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.term{font:900 116px/1 Heebo;letter-spacing:-.045em;margin:44px 0 0;white-space:nowrap}
+.tr{font:500 26px/1.2 "JetBrains Mono";color:#8a8d95;direction:ltr;text-align:right;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.def{font:400 32px/1.45 Heebo;color:#3d4048;margin:26px 0 0;max-width:1000px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.foot{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font:500 22px/1 Heebo;color:#8a8d95;z-index:1}
+.foot .u{font:600 22px/1 "JetBrains Mono";color:#2357ff;direction:ltr}
+/* default card */
+.d .h{font:900 150px/.9 Heebo;letter-spacing:-.05em;margin:60px 0 0}
+.d .h span{color:#2357ff}
+.d .s{font:400 34px/1.4 Heebo;color:#4a4d55;margin:28px 0 0;max-width:900px}
+.chips{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.chips span{font:700 24px/1 Heebo;border:2px solid #d6d1c4;border-radius:999px;padding:12px 20px;background:#fffefb}
+</style></head><body><div id="root"></div>
+<script>
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function renderEntry(e,cat,host){
+  document.getElementById("root").innerHTML=`<div class="c">
+  <div class="top"><div class="brand"><span class="mark">מ</span>מילון ההייטק</div><span class="tag" style="--c:${cat.og}"><i></i>${esc(cat.label)}</span></div>
+  <div class="term" id="t">${esc(e.term)}</div><div class="tr">/${esc(e.tr)}/</div>
+  <p class="def">${esc(e.def)}</p>
+  <div class="foot"><span>נכתב ע״י אלכס מורגן</span><span class="u">${host}/w/${e.id}</span></div></div>`;
+  // shrink term to fit width
+  const t=document.getElementById("t");let fs=116;while(t.scrollWidth>1056&&fs>54){fs-=4;t.style.fontSize=fs+"px"}
+  return fs;
+}
+function renderDefault(n,host,terms){
+  document.getElementById("root").innerHTML=`<div class="c d">
+  <div class="top"><div class="brand"><span class="mark">מ</span>מילון ההייטק</div><span class="tag" style="--c:#16915f"><i></i>${n} ערכים</span></div>
+  <div class="h">מילון <span>ההייטק.</span></div>
+  <div class="s">כל מה שתשמעו בסטנדאפ של 9:30, מוסבר בכנות.</div>
+  <div class="chips">${terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  <div class="foot"><span>נכתב ע״י אלכס מורגן</span><span class="u">${host}</span></div></div>`;
+}
+</script></body></html>
